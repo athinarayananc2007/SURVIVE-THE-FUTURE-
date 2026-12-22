@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #070a11;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #070a11;
+    background-image: radial-gradient(
+      ellipse 80% 50% at 50% -15%,
+      rgba(79, 142, 247, 0.08),
+      transparent 65%
+    );
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #070a11;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.22);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.36);
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-surface-card border border-line-subtle rounded-xl shadow-soft;
+  }
+
+  .panel-elevated {
+    @apply bg-surface-elevated border border-line-subtle rounded-xl shadow-panel;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-blue px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-500 active:bg-blue-600 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface-elevated px-4 py-2.5 text-sm font-medium text-slate-100 transition-colors hover:bg-surface-hover hover:border-slate-500/40 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .label-caps {
+    @apply text-[11px] font-medium uppercase tracking-[0.08em] text-slate-400;
+  }
+
+  .num {
+    @apply font-mono tabular-nums;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-md border border-line-subtle bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium text-slate-300;
+  }
+}
